@@ -1,19 +1,25 @@
-# College Consent Demo
+# College Project – Consent Demo
 
-A Flask-based browser permission testing project.
+## Project Overview
+A Flask-based web application demonstrating browser camera and location permission handling.
 
 ## Features
-- YouTube video embed
-- Camera permission test
-- Location permission test
-- Permission granted/denied status
-
-## Run
-pip install -r requirements.txt
-python app.py
-
-Open http://127.0.0.1:5000
+- Live hosted web application
+- Camera permission status test
+- Location permission status test
+- Embedded YouTube video
+- Mobile browser support
 
 ## Privacy
-Permissions are requested visibly.
-No photos or location coordinates are uploaded or stored.
+The application only displays permission status. It does not capture, store, or upload photos or location coordinates.
+
+## Technology Used
+- Python
+- Flask
+- HTML
+- CSS
+- JavaScript
+- Render Hosting
+
+## Live Demo
+https://college-consent-demo.onrender.com
