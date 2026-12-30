@@ -42,8 +42,11 @@ iframe {
 <h2>LIVE PROJECT MONITOR</h2>
 <div class="card" id="serverStatus">Server: CHECKING...</div>
 <div class="card" id="websiteStatus">Website: CHECKING...</div>
+<div class="card" id="lastChecked">Last checked: Waiting...</div>
 <script>
 async function checkServer() {
+  document.getElementById("lastChecked").innerText =
+    "Last checked: " + new Date().toLocaleTimeString() + " | Auto refresh: ON (5 sec)";
   try {
     const r = await fetch("/health", {cache:"no-store"});
     const d = await r.json();
