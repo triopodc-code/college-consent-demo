@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template_string
+from flask import Flask, render_template_string, jsonify
 
 app = Flask(__name__)
 
@@ -39,7 +39,27 @@ iframe {
 </head>
 <body>
 
-<h2>College Project – Consent Demo</h2>
+<h2>LIVE PROJECT MONITOR</h2>
+<div class="card" id="serverStatus">Server: CHECKING...</div>
+<div class="card" id="websiteStatus">Website: CHECKING...</div>
+<script>
+async function checkServer() {
+  try {
+    const r = await fetch("/health", {cache:"no-store"});
+    const d = await r.json();
+    document.getElementById("serverStatus").innerText =
+      "Server: " + (r.ok ? d.status : "OFFLINE");
+    document.getElementById("websiteStatus").innerText =
+      "Website: " + (r.ok ? "WORKING" : "ERROR");
+  } catch(e) {
+    document.getElementById("serverStatus").innerText = "Server: OFFLINE";
+    document.getElementById("websiteStatus").innerText = "Website: ERROR";
+  }
+}
+checkServer();
+setInterval(checkServer, 5000);
+</script>
+<h2>Permission Tests</h2>
 
 <div class="card">
 This demo tests browser camera and location permissions.
@@ -100,6 +120,10 @@ function testLocation() {
 </body>
 </html>
 """
+
+@app.route("/health")
+def health():
+    return jsonify(status="ONLINE"), 200
 
 @app.route("/")
 def home():
